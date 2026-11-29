@@ -25,6 +25,11 @@ body {
     overflow: auto;
 }
 
+.windowcontent {
+    width: 100%;
+    height: 100%;
+}
+
 #taskbar {
     width: 100%;
     height: 50px;
