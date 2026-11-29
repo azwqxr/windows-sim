@@ -29,4 +29,10 @@ body {
     width: 100%;
     height: 50px;
     background-color: blue;
+    position: bottom;
+}
+
+#start {
+    height: 100%;
+    width: 100px;
 }
