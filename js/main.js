@@ -107,10 +107,7 @@ async function init() {
 
   if (settings === null && welcome === null) {
     openWindow(
-      `<p>Could not load the window content from <code>html/</code>.</p>
-       <p>This page has to be served over http - open it through a local
-       server (VS Code's Live Server works) instead of a <code>file://</code>
-       path.</p>`,
+      `<p>Could not load the window content.</p>`,
       420,
       180,
       "win simulator"
