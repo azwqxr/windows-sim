@@ -1,137 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta property="og:title" content="win simulator" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>win simulator</title>
+  <meta name="theme-color" content="#00bb00" />
+
+  <!-- open graph -->
+  <meta property="og:title" content="win simulator" />
   <meta property="og:description" content="windows 7 in browser and its remade with some custom features and not entirely accurate?????" />
   <meta property="og:url" content="https://azwqxr.github.io/win-simulator" />
   <meta property="og:image" content="https://azwqxr.github.io/images/screensaver.png" />
-  <meta name="theme-color" content="#00bb00" />
-  <meta charset="UTF-8" />
-  <title>win simulator</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="icon" type="image/webp" href="images/favicon.webp" />
 
   <!-- seven dot cee ess ess -->
-  <link rel="stylesheet" href="https://unpkg.com/7.css">
+  <link rel="stylesheet" href="https://unpkg.com/7.css" />
 
   <!-- winbox -->
-  <link rel="stylesheet" href="dist/css/winbox.min.css">
-  <script src="dist/js/winbox.min.js"></script>
+  <link rel="stylesheet" href="vendor/winbox/css/winbox.min.css" />
+  <script src="vendor/winbox/js/winbox.min.js"></script>
 
-  <!-- other -->
-  <script src="compat.js"></script>
+  <!-- glue between winbox and 7.css (must load after winbox) -->
+  <script src="js/compat.js"></script>
 
-  <link rel="stylesheet" href="css/styles.css">
-  <script src="main.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
 
+  <!-- app code -->
+  <script src="js/main.js" defer></script>
 
   <!-- LUA! -->
-  <script src="fengari-web.js" type="text/javascript"></script>
-
-  <script src="/lua/main.lua" type="application/lua" async></script>
-
-  <link rel="icon" type="image/x-icon" href="/images/favicon.webp">
-
+  <script src="vendor/fengari-web.js"></script>
+  <script src="lua/main.lua" type="application/lua" async></script>
 </head>
 
 <body>
-    <div id="taskbar">
-      <button id="start"></button>
-      <p>the taskbar</p>
-    </div>
-    <script>
-    function openWindow(content,wid,hei,title) {
-      new WinBox({
-        title: title,
-        width: wid,
-        height: hei,
-        x: "center",
-        y: "center",
-        class: ["no-full"],
-
-        html: content
-      });
-    }
-    function init() {
-        openWindow(`<section class="tabs">
-  <menu role="tablist" aria-label="Sample Tabs">
-    <button role="tab" aria-controls="tab-A" aria-selected="true">Theme</button>
-    <button role="tab" aria-controls="tab-B">Example</button>
-    <button role="tab" aria-controls="tab-C">More instruction</button>
-    <button role="tab" aria-controls="tab-D" disabled="">Disabled Tab</button>
-  </menu>
-  <!-- the tab content -->
-  <article role="tabpanel" id="tab-A">
-    <h3>Themes</h3>
-    <p>
-      more settings coming later
-      only aero rn
-    </p>
-    <p>
-      <input type="checkbox" id="aerocheck">
-      <label for="example1">aero</label>
-    </p>
-  </article>
-  <article role="tabpanel" id="tab-B" hidden="">
-    <h3>More...</h3>
-    <p>This tab contains a GroupBox</p>
-    <fieldset>
-      <legend>Today's mood</legend>
-      <div>
-        <input id="radio25" type="radio" name="fieldset-example2">
-        <label for="radio25">Claire Saffitz</label>
-      </div>
-      <div>
-        <input id="radio26" type="radio" name="fieldset-example2">
-        <label for="radio26">Brad Leone</label>
-      </div>
-      <div>
-        <input id="radio27" type="radio" name="fieldset-example2">
-        <label for="radio27">Chris Morocco</label>
-      </div>
-      <div>
-        <input id="radio28" type="radio" name="fieldset-example2">
-        <label for="radio28">Carla Lalli Music</label>
-      </div>
-    </fieldset>
-  </article>
-  <article role="tabpanel" id="tab-C" hidden="">
-    <h3>Disabling tabs</h3>
-    <p>Simply add a <code>disabled</code> attribute on the tab.</p>
-    <h3>Justified tabs</h3>
-    <p>Add the <code>justified</code> class to the <code>tablist</code> menu to make the tabs, well, justified.</p>
-  </article>
-  <article role="tabpanel" id="tab-D" hidden="">
-    <h3>Disabled Tab</h3>
-    <p>This tab is disabled, so you should not be able to read this.</p>
-  </article>
-</section>`,400,400,"Settings");
-   openWindow(`<div class="has-scrollbar" style="width: 300px; height: 150px; overflow: auto">
-  total completion progress of the project (we have no clue what were doing):<div role="progressbar" class="marquee">
-<!-- <div style="width: 1%"></div> this is for if progressbar isnt set to marquee, remove comment if its smth like paused, error or aria classes idk -->
-</div>
-</div>
-contributors:
-  <div style="width: 1%"></div>
-</div>
-azwqxr
-  <div style="width: 1%"></div>
-jimhasaburger (mint)
-</div>
-  <div style="width: 1%"></div>
-send this webstite to your friends:
-</div>
-  <div style="width: 1%"></div>
-<a href="https://azwqxr.github.io/windows-sim">azwqxr.github.io/windows-sim</a>
-</div>
-  <div style="width: 1%"></div>
-check out mint's website:
-</div>
-  <div style="width: 1%"></div>
-<a href="https://jimhasaburger.com">jimhasaburger.com</a>
-</div>`,400,400,"Welcome!");
-    }
-    window.onload = init;
-  </script>
-  
+  <div id="taskbar">
+    <button id="start"></button>
+    <p>the taskbar</p>
+  </div>
 </body>
 </html>
